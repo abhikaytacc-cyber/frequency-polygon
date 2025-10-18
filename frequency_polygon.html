@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  </head>
+  <body>
+    <div id="frequency_polygon" style="width:100%;height:500px;"></div>
+    <script>
+      var midpoints = [0, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6];
+      var frequencies = [0, 2, 5, 9, 10, 6, 3, 0];
+      var labels = ["A", "B", "C", "D", "E", "F", "G", "H"];
+
+```
+  var trace = {
+    x: midpoints,
+    y: frequencies,
+    mode: "lines+markers+text",
+    text: labels,
+    textposition: "top center",
+    line: { color: "#800000", width: 3 },
+    marker: { size: 8, color: "#B22222" },
+    hovertemplate:
+      "Point %{text}<br>Screen Time: %{x} hrs<br>Students: %{y}<extra></extra>"
+  };
+
+  var data = [trace];
+
+  var layout = {
+    title: "Interactive Frequency Polygon – Screen Time Data",
+    xaxis: {
+      title: "Screen Time (hours per day)",
+      showline: true,
+      linewidth: 2,
+      linecolor: "black",
+      mirror: true,
+      range: [Math.min(...midpoints), Math.max(...midpoints)]
+    },
+    yaxis: {
+      title: "Number of Students",
+      showline: true,
+      linewidth: 2,
+      linecolor: "black",
+      mirror: true,
+      range: [0, Math.max(...frequencies) + 1]
+    },
+    plot_bgcolor: "white"
+  };
+
+  Plotly.newPlot("frequency_polygon", data, layout, {responsive: true});
+</script>
+```
+
+  </body>
+</html>
